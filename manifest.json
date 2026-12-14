@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Teams-in-WebApp",
+  "version": "1.0.0",
+  "description": "Klickt automatisch auf Buttons mit den Texten \"Stattdessen die Web-App verwenden\", \"Stattdessen die Webapp benutzen\" und \"Weiter in der Web-App\" auf Microsoft-Seiten.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://microsoft.com/*",
+        "https://*.microsoft.com/*",
+        "https://msac.com/*",
+        "https://*.msac.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

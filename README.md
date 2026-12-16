@@ -4,13 +4,13 @@ Du darfst/kannst MS Teams nur im Browser nutzen, und willst die permanente Rück
 
 > **Privatprojekt.** Dieses Projekt ist ein privates Hobbyprojekt. Es steht in keiner Verbindung zur Microsoft Corporation. Microsoft hat es weder geprüft noch unterstützt oder freigegeben.
 
-Chrome-Extension, die auf `*.microsoft.com` und `*.msac.com` automatisch auf Buttons klickt, die einen der folgenden Texte enthalten:
+Chrome-Extension, die auf festgelegten Websites automatisch auf Buttons mit festgelegten Texten klickt.
+
+Vorgabe: Auf `*.microsoft.com` und `*.msac.com` klickt sie auf Buttons, die einen der folgenden Texte enthalten:
 
 - „Stattdessen die Web-App verwenden"
 - „Stattdessen die Webapp benutzen"
 - „Weiter in der Web-App"
-
-Verzögerung und Regeln sind in den Einstellungen änderbar (Rechtsklick auf das Erweiterungs-Icon → „Optionen"). Jede Regel verbindet genau eine Website mit genau einem Suchwort.
 
 ## Installation
 
@@ -18,9 +18,31 @@ Verzögerung und Regeln sind in den Einstellungen änderbar (Rechtsklick auf das
 2. „Entwicklermodus" oben rechts aktivieren
 3. „Entpackte Erweiterung laden" → diesen Ordner auswählen
 
+## Einstellungen
+
+Die Einstellungen öffnen sich per Rechtsklick auf das Erweiterungs-Icon → „Optionen".
+
+- **Verzögerung (ms):** Wartezeit nach dem Laden und nach jeder DOM-Änderung. Vorgabe: 250.
+- **Regeln:** Jede Regel verbindet genau eine Website mit genau einem Suchwort. Subdomains sind eingeschlossen.
+- **Export/Import:** Die Regeln lassen sich als JSON-Datei exportieren und importieren. Ein Import ersetzt alle bestehenden Regeln und speichert sie sofort.
+
+Format der JSON-Datei:
+
+```json
+{
+  "rules": [
+    { "domain": "microsoft.com", "phrase": "Weiter in der Web-App" }
+  ]
+}
+```
+
+Änderungen gelten nach dem Neuladen der Seite.
+
+Hinweis: Weil die Websites frei wählbar sind, braucht die Erweiterung Zugriff auf alle `https`-Seiten. Auf Seiten ohne passende Regel beendet sich das Skript sofort.
+
 ## Funktionsweise
 
-Nach `DOMContentLoaded` + Verzögerung (Vorgabe: 250 ms) wird nach Buttons mit einem Suchwort aus den Regeln der aktuellen Website (`button`, `a`, `[role="button"]`) gesucht und jeder einmal geklickt (Whitespace-normalisierter Substring-Match). Später erscheinenende Buttons (z. B. per SPA-Navigation) werden über einen `MutationObserver` ebenfalls nach der Verzögerung erfasst. Änderungen an den Einstellungen gelten nach dem Neuladen der Seite.
+Nach `DOMContentLoaded` + Verzögerung (Vorgabe: 250 ms) wird nach Buttons (`button`, `a`, `[role="button"]`) mit einem Suchwort aus den Regeln der aktuellen Website gesucht und jeder einmal geklickt (Whitespace-normalisierter Substring-Match). Später erscheinende Buttons (z. B. per SPA-Navigation) werden über einen `MutationObserver` ebenfalls nach der Verzögerung erfasst.
 
 ## Dateien
 

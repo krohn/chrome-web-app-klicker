@@ -40,7 +40,7 @@
   const start = () => {
     scheduleClick();
 
-    // Später (z. B. per SPA-Navigation) erscheinenende Buttons erfassen.
+    // Später (z. B. per SPA-Navigation) erscheinende Buttons erfassen.
     const observer = new MutationObserver(scheduleClick);
     observer.observe(document.body, { childList: true, subtree: true });
   };

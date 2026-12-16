@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Teams-in-WebApp – Einstellungen</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; margin: 16px; min-width: 560px; }
+    label { display: block; font-weight: 600; margin: 16px 0 4px; }
+    small { display: block; color: #666; margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    th { text-align: left; font-weight: 600; padding: 2px 4px; }
+    td { padding: 2px 4px; }
+    td input { width: 100%; box-sizing: border-box; }
+    td:first-child { width: 35%; }
+    td:last-child { width: 1%; }
+    input[type="number"] { width: 100px; }
+    .actions { margin-top: 16px; display: flex; gap: 8px; align-items: center; }
+    #status { color: #2a7a2a; }
+  </style>
+</head>
+<body>
+  <label for="delayMs">Verzögerung (ms)</label>
+  <small>Wartezeit nach dem Laden bzw. nach jeder DOM-Änderung. Vorgabe: 250.</small>
+  <input id="delayMs" type="number" min="0" step="50">
+
+  <label>Regeln</label>
+  <small>Je Zeile eine Website und ein Suchwort. Auf der Website wird ein Button geklickt, wenn sein Text das Suchwort enthält. Subdomains sind eingeschlossen.</small>
+  <table>
+    <thead><tr><th>Website</th><th>Suchwort</th><th></th></tr></thead>
+    <tbody id="rules"></tbody>
+  </table>
+  <button id="add">+ Regel hinzufügen</button>
+
+  <div class="actions">
+    <button id="save">Speichern</button>
+    <button id="reset">Vorgaben wiederherstellen</button>
+    <span id="status"></span>
+  </div>
+  <small>Änderungen gelten nach dem Neuladen der Seite.</small>
+
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -10,6 +10,8 @@ Chrome-Extension, die auf `*.microsoft.com` und `*.msac.com` automatisch auf But
 - „Stattdessen die Webapp benutzen"
 - „Weiter in der Web-App"
 
+Verzögerung und Regeln sind in den Einstellungen änderbar (Rechtsklick auf das Erweiterungs-Icon → „Optionen"). Jede Regel verbindet genau eine Website mit genau einem Suchwort.
+
 ## Installation
 
 1. `chrome://extensions` öffnen
@@ -18,12 +20,14 @@ Chrome-Extension, die auf `*.microsoft.com` und `*.msac.com` automatisch auf But
 
 ## Funktionsweise
 
-Nach `DOMContentLoaded` + 250 ms wird nach passenden Buttons (`button`, `a`, `[role="button"]`) gesucht und jeder einmal geklickt (Whitespace-normalisierter Substring-Match). Später erscheinenende Buttons (z. B. per SPA-Navigation) werden über einen `MutationObserver` ebenfalls nach 250 ms erfasst.
+Nach `DOMContentLoaded` + Verzögerung (Vorgabe: 250 ms) wird nach Buttons mit einem Suchwort aus den Regeln der aktuellen Website (`button`, `a`, `[role="button"]`) gesucht und jeder einmal geklickt (Whitespace-normalisierter Substring-Match). Später erscheinenende Buttons (z. B. per SPA-Navigation) werden über einen `MutationObserver` ebenfalls nach der Verzögerung erfasst. Änderungen an den Einstellungen gelten nach dem Neuladen der Seite.
 
 ## Dateien
 
 - `manifest.json` – Manifest V3
+- `defaults.js` – Vorgabewerte der Einstellungen
 - `content.js` – Logik
+- `options.html`, `options.js` – Einstellungsseite
 - `icons/` – Eigene Icons (16, 32, 48, 128 px), selbst erstellt; keine Microsoft-Logos oder -Grafiken
 
 ## Marken und Rechte

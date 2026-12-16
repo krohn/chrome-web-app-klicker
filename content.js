@@ -1,23 +1,17 @@
-(() => {
-  const ALLOWED_DOMAINS = ["microsoft.com", "msac.com"];
+(async () => {
+  const settings = await chrome.storage.sync.get(DEFAULT_SETTINGS);
 
   const host = window.location.hostname;
-  const isAllowed = ALLOWED_DOMAINS.some(
-    (domain) => host === domain || host.endsWith("." + domain)
-  );
-  if (!isAllowed) return;
-
-  const TARGET_PHRASES = [
-    "Stattdessen die Web-App verwenden",
-    "Stattdessen die Webapp benutzen",
-    "Weiter in der Web-App",
-  ];
+  const phrases = settings.rules
+    .filter(({ domain }) => host === domain || host.endsWith("." + domain))
+    .map(({ phrase }) => phrase);
+  if (phrases.length === 0) return;
 
   const normalize = (text) => (text || "").replace(/\s+/g, " ").trim();
 
   const isMatch = (element) => {
     const text = normalize(element.textContent);
-    return TARGET_PHRASES.some((phrase) => text.includes(phrase));
+    return phrases.some((phrase) => text.includes(phrase));
   };
 
   const clicked = new WeakSet();
@@ -40,7 +34,7 @@
   let timer = null;
   const scheduleClick = () => {
     clearTimeout(timer);
-    timer = setTimeout(clickMatchingButtons, 250);
+    timer = setTimeout(clickMatchingButtons, settings.delayMs);
   };
 
   const start = () => {

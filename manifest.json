@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Teams-in-WebApp",
+  "name": "Web-App-Klicker",
   "version": "1.1.0",
   "description": "Klickt automatisch auf Buttons mit konfigurierbaren Texten (z. B. \"Stattdessen die Web-App verwenden\") auf konfigurierbaren Websites.",
   "icons": {

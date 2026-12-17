@@ -50,7 +50,7 @@ $("export").addEventListener("click", () => {
   const json = JSON.stringify({ rules: readRules() }, null, 2);
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-  link.download = "teams-in-webapp-regeln.json";
+  link.download = "web-app-klicker-regeln.json";
   link.click();
   URL.revokeObjectURL(link.href);
 });

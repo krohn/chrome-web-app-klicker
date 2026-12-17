@@ -1,4 +1,4 @@
-# Teams-in-WebApp
+# Web-App-Klicker
 
 Du darfst/kannst MS Teams nur im Browser nutzen, und willst die permanente Rückfrage zum Download der Teams-App nicht mehr sehen? Ich auch nicht, darum habe ich diese Erweiterung mit Claude erstellt.
 
@@ -27,7 +27,7 @@ Chrome zeigt beide Schalter bei jeder entpackten Erweiterung an und schaltet sie
 So schalten Sie beide Schalter aus:
 
 1. `chrome://extensions` öffnen.
-2. Bei „Teams-in-WebApp" auf „Details" klicken.
+2. Bei „Web-App-Klicker" auf „Details" klicken.
 3. „Zugriff auf Datei-URLs zulassen" ausschalten.
 4. „Fehler erfassen" ausschalten.
 
@@ -50,11 +50,11 @@ Chrome installiert gepackte Erweiterungen ohne Richtlinie nur aus dem Chrome Web
 
    ```sh
    mkdir -p dist
-   zip -r dist/teams-in-webapp.zip manifest.json defaults.js content.js options.html options.js icons -x '*.DS_Store'
+   zip -r dist/web-app-klicker.zip manifest.json defaults.js content.js options.html options.js icons -x '*.DS_Store'
    ```
 
 2. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) ein Entwicklerkonto anlegen. Google verlangt dafür einmalig 5 USD.
-3. „Neues Element" wählen und `dist/teams-in-webapp.zip` hochladen.
+3. „Neues Element" wählen und `dist/web-app-klicker.zip` hochladen.
 4. Bei „Sichtbarkeit" „Nicht gelistet" wählen.
 5. Die Erweiterung zur Prüfung einreichen.
 6. Nach der Freigabe den Link zum Eintrag öffnen und „Hinzufügen" klicken.
@@ -71,7 +71,7 @@ Warnung: Die Datei `.pem` ist der private Schlüssel der Erweiterung. Nicht weit
 1. `chrome://extensions` öffnen.
 2. „Erweiterung packen" klicken.
 3. Als Stammverzeichnis diesen Ordner wählen. Das Feld „Privater Schlüssel" beim ersten Mal leer lassen.
-4. „Erweiterung packen" klicken. Chrome erstellt `chrome-teams-in-webapp.crx` und `chrome-teams-in-webapp.pem` neben dem Ordner.
+4. „Erweiterung packen" klicken. Chrome erstellt `chrome-web-app-klicker.crx` und `chrome-web-app-klicker.pem` neben dem Ordner.
 5. Für jedes weitere Paket die vorhandene `.pem`-Datei als „Privater Schlüssel" angeben.
 
 ## Einstellungen

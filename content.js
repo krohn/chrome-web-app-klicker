@@ -24,9 +24,9 @@
       clicked.add(element);
       try {
         element.click();
-        console.info("Teams-in-WebApp: Button geklickt:", normalize(element.textContent));
+        console.info("Web-App-Klicker: Button geklickt:", normalize(element.textContent));
       } catch (error) {
-        console.warn("Teams-in-WebApp: Klick fehlgeschlagen", error);
+        console.warn("Web-App-Klicker: Klick fehlgeschlagen", error);
       }
     }
   };

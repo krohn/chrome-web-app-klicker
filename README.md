@@ -18,6 +18,62 @@ Vorgabe: Auf `*.microsoft.com` und `*.msac.com` klickt sie auf Buttons, die eine
 2. „Entwicklermodus" oben rechts aktivieren
 3. „Entpackte Erweiterung laden" → diesen Ordner auswählen
 
+### Schalter „Zugriff auf Datei-URLs zulassen" und „Fehler erfassen"
+
+Die Erweiterung braucht keinen der beiden Schalter. Sie läuft nur auf `https`-Seiten und liest keine Dateien.
+
+Chrome zeigt beide Schalter bei jeder entpackten Erweiterung an und schaltet sie ein. Das Manifest kann das nicht ändern.
+
+So schalten Sie beide Schalter aus:
+
+1. `chrome://extensions` öffnen.
+2. Bei „Teams-in-WebApp" auf „Details" klicken.
+3. „Zugriff auf Datei-URLs zulassen" ausschalten.
+4. „Fehler erfassen" ausschalten.
+
+Chrome speichert diese Einstellung. Sie bleibt auch nach „Neu laden" der Erweiterung erhalten.
+
+## Gepackte Version
+
+Eine gepackte Version hat gegenüber der entpackten Version diese Vorteile:
+
+- Chrome zeigt die Schalter „Zugriff auf Datei-URLs zulassen" und „Fehler erfassen" nicht an.
+- Der Zugriff auf Datei-URLs ist ausgeschaltet.
+- Der Entwicklermodus ist nicht nötig.
+- Chrome aktualisiert die Erweiterung automatisch, wenn sie aus dem Chrome Web Store kommt.
+
+### Weg 1: Chrome Web Store (empfohlen)
+
+Chrome installiert gepackte Erweiterungen ohne Richtlinie nur aus dem Chrome Web Store. Die Sichtbarkeit „Nicht gelistet" reicht für den eigenen Gebrauch.
+
+1. ZIP-Datei erstellen:
+
+   ```sh
+   mkdir -p dist
+   zip -r dist/teams-in-webapp.zip manifest.json defaults.js content.js options.html options.js icons -x '*.DS_Store'
+   ```
+
+2. Im [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole) ein Entwicklerkonto anlegen. Google verlangt dafür einmalig 5 USD.
+3. „Neues Element" wählen und `dist/teams-in-webapp.zip` hochladen.
+4. Bei „Sichtbarkeit" „Nicht gelistet" wählen.
+5. Die Erweiterung zur Prüfung einreichen.
+6. Nach der Freigabe den Link zum Eintrag öffnen und „Hinzufügen" klicken.
+7. Die entpackte Version unter `chrome://extensions` entfernen.
+
+Für ein Update die Versionsnummer in `manifest.json` erhöhen, eine neue ZIP-Datei erstellen und hochladen.
+
+### Weg 2: Eigene CRX-Datei
+
+Warnung: Chrome lehnt eine selbst gepackte CRX-Datei unter Windows und macOS ab („CRX_REQUIRED_PROOF_MISSING"). Sie lässt sich nur über eine Unternehmensrichtlinie installieren, zum Beispiel `ExtensionInstallAllowlist` oder `ExtensionInstallForcelist`.
+
+Warnung: Die Datei `.pem` ist der private Schlüssel der Erweiterung. Nicht weitergeben und nicht einchecken. Ohne diese Datei lässt sich keine Update-Version mit derselben Erweiterungs-ID erstellen.
+
+1. `chrome://extensions` öffnen.
+2. „Erweiterung packen" klicken.
+3. Als Stammverzeichnis diesen Ordner wählen. Das Feld „Privater Schlüssel" beim ersten Mal leer lassen.
+4. „Erweiterung packen" klicken. Chrome erstellt `chrome-teams-in-webapp.crx` und `chrome-teams-in-webapp.pem` neben dem Ordner.
+5. Für jedes weitere Paket die vorhandene `.pem`-Datei als „Privater Schlüssel" angeben.
+
 ## Einstellungen
 
 Die Einstellungen öffnen sich per Rechtsklick auf das Erweiterungs-Icon → „Optionen".

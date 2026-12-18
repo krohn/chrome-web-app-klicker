@@ -106,6 +106,7 @@ Nach `DOMContentLoaded` + Verzögerung (Vorgabe: 250 ms) wird nach Buttons (`but
 - `defaults.js` – Vorgabewerte der Einstellungen
 - `content.js` – Logik
 - `options.html`, `options.js` – Einstellungsseite
+- `store/beschreibung.md` – Texte für den Chrome Web Store
 - `icons/` – Eigene Icons (16, 32, 48, 128 px), selbst erstellt; keine Microsoft-Logos oder -Grafiken
 
 ## Marken und Rechte
